@@ -3,8 +3,10 @@ public:
     vector<vector<int>> matrixBlockSum(vector<vector<int>>& mat, int k) {
         int n = mat.size(), m = mat[0].size();
         vector<vector<int>> ans(n, vector<int>(m, 0));
-        vector<vector<int>> dp(n+1, vector<int>(m+1, 0)); // 1-based indexing <-- prefix sums,˘
+        vector<vector<int>> dp(n+1, vector<int>(m+1, 0)); // 1-based prefix sums
         
+        // Prefix sums make each block query constant time.
+        // Time: O(n * m); space: O(n * m).
         // compute the prefix sums
         for(int i = 1; i <= n; i++) {
             for(int j = 1; j <= m; j++) {
@@ -21,7 +23,7 @@ public:
                
                 ans[i][j] = dp[i2][j2] - dp[i2][j1-1] - dp[i1-1][j2] + dp[i1-1][j1-1];
             }
-        },™
+        }
         return ans;
     }
 };
