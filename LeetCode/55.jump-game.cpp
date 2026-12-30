@@ -1,6 +1,10 @@
 class Solution {
 public:
     bool canJump(vector<int>& nums) {
+        // allowed[i] records reachability; each newly reached index is marked once.
+        // Stop at an already reachable index because all larger positions in the
+        // current range have already been visited by this loop.
+        // Time: O(n); space: O(n).
         int n = nums.size();
         vector<bool> allowed(n, 0); // O(n) extra space
         allowed[0] = 1;
