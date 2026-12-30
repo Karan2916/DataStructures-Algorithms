@@ -1,15 +1,16 @@
 class Solution {
 public:
     int findJudge(int n, vector<vector<int>>& trust) {
-        vector<int> followers(n+1, 0); // 1 based indexing
+        // Count incoming trust and mark anyone who trusts another person.
+        // The judge has n-1 followers and trusts nobody.
+        // Time: O(n + m), where m is trust.size(); space: O(n).
+        vector<int> followers(n+1, 0); // 1-based indexing
         vector<int> does_follow(n+1, 0);
-        
-        map<int, int> followers, does_follow; // O(logN)
-        
+
         for(auto edge: trust) {
             int u = edge[0], v = edge[1];
             // person u trusts v
-            followers[v]++; // O(1) v/s in maps O(logN) --> O(1)
+            followers[v]++;
             does_follow[u] = 1;
         }
         
