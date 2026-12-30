@@ -3,6 +3,7 @@ class Solution {
         int n = word.size();
         vector<int> forward(26, -1), backward(26, -1);
         // map<char, char> forward, backward; unordered_map
+        // Enforce a one-to-one mapping in both directions.
         for(int i = 0; i < n; i++) {
             int x = word[i] - 'a', y = pattern[i] - 'a';
             // I am trying to map x to y
@@ -18,8 +19,9 @@ class Solution {
 public:
     vector<string> findAndReplacePattern(vector<string>& words, string pattern) {
         vector<string> ans = {};
-        // O(n * k) k is avg word size
-        for (auto word: words) {
+        // Time: O(total characters); auxiliary space: O(1) per word, excluding results.
+        // Use references to avoid copying each input word.
+        for (const string& word: words) {
             if (matches(word, pattern)) ans.push_back(word);
         }
         
