@@ -3,13 +3,16 @@ using interval = vector<int>; // length 2
 // [1, 19] can contain [1, 3]
 bool comparator(const interval &left, const interval &right) {
     if(left[0] == right[0])
-        return left[1] > right[1];
+        return left[1] > right[1]; // put a covering interval before one with the same start
     return left[0] < right[0]; // asc order of starting time
 }
 
 class Solution {
 public:
     int removeCoveredIntervals(vector<interval>& intervals) {
+        // After sorting, maxEnd is the furthest end among all earlier intervals.
+        // A current interval is covered exactly when its end does not exceed maxEnd.
+        // Time: O(n log n); auxiliary space: O(log n) for sorting.
         sort(intervals.begin(), intervals.end(), comparator);
         int ans = intervals.size();
         
