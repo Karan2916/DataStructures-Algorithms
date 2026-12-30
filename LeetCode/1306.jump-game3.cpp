@@ -1,26 +1,20 @@
 class Solution {
     vector<int> nums;
-    set<int> s; // what all indices are there in recursion stack
+    vector<bool> visited;
     
     bool isPossible(int cur) { // can we reach a zero from cur index
-        if (s.find(cur) != s.end()) {
-            return false; // we detected a cycle / deadlock
-        }
-        if(0 <= cur && cur < nums.size()) {
-            if(nums[cur] == 0) return true;
-            s.insert(cur);
-            bool ans = false;
-            if (isPossible(cur + nums[cur])) ans = true;
-            else if (isPossible(cur - nums[cur])) ans = true;
-            s.erase(cur);
-            return ans;
-        }
-        return false;
+        if (cur < 0 || cur >= static_cast<int>(nums.size()) || visited[cur]) return false;
+        if(nums[cur] == 0) return true;
+
+        // A failed index never needs to be explored again.
+        visited[cur] = true;
+        return isPossible(cur + nums[cur]) || isPossible(cur - nums[cur]);
     }
 public:
     bool canReach(vector<int>& arr, int start) {
-        //dp[i] <-- is it possible to reach a zero from i
         nums = arr;
+        visited.assign(arr.size(), false);
+        // Each index is explored at most once: O(n) time and O(n) space.
         return isPossible(start);
     }
 };
