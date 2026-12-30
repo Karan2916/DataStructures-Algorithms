@@ -1,6 +1,9 @@
 class MinStack {
 public:
     /** initialize your data structure here. */
+    // Keep the minimum at each stack depth so getMin() stays O(1).
+    // top(), getMin(), and pop() are O(1); push() is amortized O(1).
+    // The minimum history uses O(n) additional space.
     vector<int> a, b;
     MinStack() {
         a = b = {};
