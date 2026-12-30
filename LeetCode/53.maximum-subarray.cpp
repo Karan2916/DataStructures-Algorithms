@@ -1,6 +1,9 @@
 class Solution {
 public:
     int maxSubArray(vector<int>& nums) {
+        // nextMax stores the best subarray sum starting at the next index.
+        // Extend it only when positive; ans still handles all-negative inputs.
+        // Time: O(n); space: O(1).
         int n = nums.size();
         int ans = INT_MIN;
         
